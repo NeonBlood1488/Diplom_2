@@ -18,11 +18,10 @@ class TestOrderCreation:
         assert "number" in json_data["order"]
 
     @allure.title("Создание заказа без авторизации, но с ингредиентами")
-    @pytest.mark.xfail(reason="Баг API: заказ создаётся без токена, хотя по документации требуется авторизация")
     def test_create_order_without_auth(self, base_url, ingredient_ids):
         payload = {"ingredients": ingredient_ids}
         response = requests.post(f"{base_url}/orders", json=payload)
-        assert response.status_code == 401   # ожидаем 401, но сервер возвращает 200
+        assert response.status_code == 401   # По документации ожидается 401, но возвращает 200 – это баг
 
     @allure.title("Создание заказа с авторизацией, но без ингредиентов")
     def test_create_order_without_ingredients(self, base_url, auth_token):
